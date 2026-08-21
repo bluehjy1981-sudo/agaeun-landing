@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아개운 딥 스케일링 샴푸 500ml | 두피 청정 · 비듬 가려움 완화</title>
+<meta name="description" content="감고 나면, 아 개운. 두피 각질과 피지를 덜어내는 딥 스케일링 샴푸. 두피 청정 효과 80%, 피부 자극도 0.00. 500ml 19,800원.">
+<meta property="og:title" content="아개운 딥 스케일링 샴푸 500ml | 두피 청정 · 비듬 가려움 완화">
+<meta property="og:description" content="감고 나면, 아 개운. 두피 각질과 피지를 덜어내는 딥 스케일링 샴푸. 두피 청정 효과 80%, 피부 자극도 0.00. 500ml 19,800원.">
+<meta property="og:type" content="product">
+<meta name="theme-color" content="#151C19">
+
+<!--
+  ============================================================
+  아개운 딥 스케일링 샴푸 — 랜딩페이지 (BMW 코퍼릿 디자인 시안)
+  PRD: docs/PRD_아개운_딥스케일링샴푸_랜딩페이지.md
+
+  디자인 시스템: BMW 코퍼릿
+    · 구조 / 타이포(700↔300 대비) / 0px 각형 / 80px 섹션 리듬 / 무그림자 — 그대로 적용
+    · primary 토큰만 딥그린으로 치환 (PRD §9 "블루 계열 지양" 우선)
+    · M 트라이컬러 스트라이프 미채택 (모터스포츠 전용 언어)
+
+  ▶ 게시 전 반드시 교체할 것 (파일 내 "TODO:" 로 검색)
+    1. 구매 링크        — a[data-buy] 의 href (현재 "#") · 4곳
+    2. 이미지 5종       — Hero 제품컷 / Step 01·02·03 / 후기 인물컷
+                          (현재 CSS·SVG 임시 비주얼. 각 위치에 촬영 규격 주석 병기)
+    3. 임상 각주        — 시험기관 / 피험자 수 / 기간 / 측정 방법
+    4. 성분명 2종       — 진정 성분, 장벽 성분
+    5. 후기 3건         — section#voices (현재 확보 대기 상태로 표시됨)
+    6. 사업자 정보      — footer (전자상거래법 필수 표기)
+    7. 교환/환불 정책   — 히어로·최종CTA 마이크로카피, FAQ 8번
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;700&family=Inter:wght@300;400;700&display=swap">
+
+<style>
+/* ============================================================
+   TOKENS — BMW 코퍼릿 토큰 이름 유지, 값만 아개운으로
+   ============================================================ */
+:root {
+  /* Surface */
+  --canvas:                #ffffff;
+  --surface-soft:          #f7f7f7;
+  --surface-card:          #fafafa;
+  --surface-strong:        #ebebeb;
+  --surface-dark:          #151C19;   /* BMW #1a2129 의 warm undertone → 그린 언더톤 */
+  --surface-dark-elevated: #1F2B26;
+
+  /* Action — BMW Blue 대신 딥그린 (PRD §9) */
+  --primary:        #2F6A57;
+  --primary-active: #24523F;
+  --on-primary:     #ffffff;
+
+  /* Hairlines */
+  --hairline:        #e6e6e6;
+  --hairline-strong: #cccccc;
+  --hairline-dark:   #303B36;
+
+  /* Text */
+  --ink:          #262626;
+  --body:         #3c3c3c;
+  --body-strong:  #1a1a1a;
+  --muted:        #6b6b6b;
+  --muted-soft:   #9a9a9a;
+  --on-dark:      #ffffff;
+  --on-dark-soft: #bbbbbb;
+
+  /* Semantic */
+  --warm: #C4763F;
+
+  /* Spacing — 8px 베이스 */
+  --xxs: 4px;  --xs: 8px;   --sm: 12px;  --md: 16px;
+  --lg: 24px;  --xl: 32px;  --xxl: 48px; --section: 80px;
+
+  /* Shape — 각형이 브랜드 버튼이다 */
+  --r-none: 0px;
+  --r-full: 50%;
+
+  /* Layout */
+  --maxw:      1120px;
+  --maxw-wide: 1440px;
+  --pad: clamp(20px, 5vw, 40px);
+
+  --font: "Inter", "IBM Plex Sans KR", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--canvas);          /* 뷰어 테마에 끌려가지 않도록 명시 */
+  color: var(--body);
+  font-family: var(--font);
+  font-weight: 300;                   /* 본문은 Light 300 — 편집 시그니처 */
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0;                  /* BMW: negative tracking 금지 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;                   /* 디스플레이는 700 — 500은 시스템에 없다 */
+  color: var(--ink);
+  letter-spacing: -0.01em;            /* 한글 조판 보정에 한함 */
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+.wrap-wide {
+  max-width: var(--maxw-wide);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* 밴드 리듬 — 80px */
+.band { padding-block: clamp(48px, 7vw, 80px); }
+.band-canvas { background: var(--canvas); }
+.band-soft   { background: var(--surface-soft); }
+.band-strong { background: var(--surface-strong); }
+.band-dark   { background: var(--surface-dark); color: var(--on-dark-soft); }
+.band-dark h1, .band-dark h2, .band-dark h3 { color: var(--on-dark); }
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+.display-xl { font-size: clamp(40px, 7vw, 64px); line-height: 1.08; }
+.display-lg { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.14; }
+.display-md { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.2; }
+.display-sm { font-size: clamp(20px, 2.6vw, 24px); line-height: 1.28; }
+.title-md   { font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+
+.lead {
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.band-dark .label { color: #8FBFAB; }
+
+.caption {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+.band-dark .caption { color: var(--on-dark-soft); }
+
+.body-sm { font-size: 14px; font-weight: 300; line-height: 1.55; }
+
+/* 수치 — Inter tabular */
+.num {
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+/* 미확정 항목 배지 — 게시 전 제거 대상 */
+.tbd {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  background: var(--surface-strong);
+  border: 1px solid var(--hairline-strong);
+  padding: 1px 6px;
+  border-radius: var(--r-none);
+  white-space: nowrap;
+}
+.band-dark .tbd {
+  color: var(--on-dark-soft);
+  background: var(--surface-dark-elevated);
+  border-color: var(--hairline-dark);
+}
+
+/* ============================================================
+   BUTTONS — 0px 각형이 브랜드 버튼이다
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 32px;
+  border: 1px solid transparent;
+  border-radius: var(--r-none);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s linear, border-color .15s linear;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover  { background: var(--primary-active); }
+.btn-primary:active { background: var(--primary-active); }
+
+.btn-compact { min-height: 40px; padding: 11px 20px; }
+
+/* 인라인 UPPERCASE 링크 */
+.link-upper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.band-dark .link-upper { color: var(--on-dark); }
+
+/* ============================================================
+   TOP NAV — 64px, canvas, sticky
+   ============================================================ */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 64px;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+}
+.top-nav .wrap-wide {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md);
+}
+.wordmark { display: flex; flex-direction: column; gap: 3px; text-decoration: none; line-height: 1; }
+.wordmark b {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+.wordmark span {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.nav-menu { display: none; gap: var(--xl); }
+.nav-menu a {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (min-width: 900px) { .nav-menu { display: flex; } }
+
+/* ============================================================
+   ①  HERO — 유일한 다크 밴드
+   ============================================================ */
+.hero { padding-block: clamp(40px, 6vw, 80px); }
+.hero .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero .grid { grid-template-columns: 1.05fr 0.95fr; }
+}
+
+.hero h1 { margin-block: var(--md) var(--lg); }
+.hero h1 .l2 { display: block; }
+
+.hero .sub {
+  font-size: clamp(15px, 1.7vw, 17px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--on-dark-soft);
+  max-width: 34ch;
+  margin-bottom: var(--xl);
+}
+.hero .sub b { font-weight: 700; color: var(--on-dark); }
+
+.hero-micro {
+  margin-top: var(--md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--on-dark-soft);
+}
+.stars i { font-style: normal; color: #8FBFAB; letter-spacing: 2px; }
+.stars b { font-weight: 700; color: var(--on-dark); }
+
+/* 비주얼 플레이트 — 다크 밴드 안의 라이트 블록. 깊이는 색면 대비로만 만든다 */
+.plate {
+  background: var(--surface-card);
+  border-radius: var(--r-none);
+  overflow: hidden;
+}
+.plate.hero-plate { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) { .plate.hero-plate { aspect-ratio: 4 / 4.6; } }
+.plate.step-plate { aspect-ratio: 16 / 10; }
+.plate svg { width: 100%; height: 100%; }
+
+.plate-note {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+.band-dark .plate-note { color: var(--on-dark-soft); }
+
+/* ============================================================
+   ②  SOCIAL PROOF — 수치 띠
+   ============================================================ */
+.proof h2 { margin-block: var(--md) var(--xxl); }
+
+/* spec-cell — 값 위, 라벨 아래, 헤어라인 구분 */
+.specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--hairline);
+}
+@media (min-width: 720px) { .specs { grid-template-columns: repeat(3, 1fr); } }
+
+.spec-cell {
+  padding: var(--lg) 0;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: var(--xs);
+}
+@media (min-width: 720px) {
+  .spec-cell { border-bottom: none; padding-block: var(--xl); }
+  .spec-cell + .spec-cell { border-left: 1px solid var(--hairline); padding-left: var(--xl); }
+}
+.spec-cell .value {
+  font-size: clamp(48px, 6.5vw, 64px);   /* 본문 16px 대비 3~4배 — PRD §9 */
+  line-height: 1;
+  color: var(--primary);
+}
+.spec-cell .key {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footnote {
+  margin-top: var(--lg);
+  padding-top: var(--md);
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+/* 임상 검증 항목 8 — 와이어프레임의 로고 슬롯 자리 */
+.measures {
+  margin-top: var(--xxl);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+@media (min-width: 760px) { .measures { grid-template-columns: repeat(4, 1fr); } }
+.measures li {
+  background: var(--canvas);
+  padding: var(--md) var(--md);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--body);
+}
+.measures li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+}
+
+.proof .close {
+  margin-top: var(--xl);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 300;
+  color: var(--ink);
+}
+.proof .close b { font-weight: 700; color: var(--primary); }
+
+/* ============================================================
+   ③  BENEFITS
+   ============================================================ */
+.benefits > .wrap > .head {
+  max-width: 44ch;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.benefits .head h2 { margin-block: var(--md) var(--sm); }
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-block: clamp(32px, 4.5vw, 56px);
+  border-top: 1px solid var(--hairline);
+}
+@media (min-width: 900px) {
+  .step { grid-template-columns: 1fr 1fr; }
+  .step:nth-of-type(even) .step-copy { order: 2; }
+}
+.step-copy h3 { margin-block: var(--sm) var(--md); }
+.step-copy p { max-width: 44ch; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--xs); margin-top: var(--lg); }
+.chip {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--r-none);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+
+/* 반복 CTA 밴드 */
+.step-cta {
+  margin-top: clamp(32px, 4vw, 48px);
+  background: var(--surface-strong);
+  padding: clamp(32px, 5vw, 48px) clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lg);
+}
+
+/* ============================================================
+   ④  VOICES — 후기 (자산 미확보)
+   ============================================================ */
+.voices h2 { margin-block: var(--md) var(--xxl); }
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--md);
+}
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 940px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  background: var(--canvas);
+  border-radius: var(--r-none);
+  padding: var(--lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--md);
+  min-height: 240px;
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+/* 시스템 내 유일한 원형 — 아바타 */
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-full);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  display: grid;
+  place-content: center;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--muted-soft);
+}
+.qmark {
+  font-family: "Inter", serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--surface-strong);
+}
+.card .slot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px dashed var(--hairline-strong);
+  padding: var(--md);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted-soft);
+}
+.card .who {
+  padding-top: var(--sm);
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.voices-cta {
+  margin-top: var(--xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md);
+}
+
+/* ============================================================
+   ⑤  FAQ
+   ============================================================ */
+.faq h2 { margin-block: var(--md) var(--xxl); }
+.faq-list { border-top: 1px solid var(--hairline); }
+.faq-list details { border-bottom: 1px solid var(--hairline); }
+.faq-list summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md);
+  padding: var(--lg) 0;
+  font-size: clamp(15px, 1.8vw, 17px);
+  font-weight: 700;
+  color: var(--ink);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+";
+  flex: none;
+  font-family: "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--primary);
+}
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list details > p {
+  padding: 0 0 var(--lg);
+  max-width: 66ch;
+  font-weight: 300;
+  color: var(--body);
+}
+
+/* ============================================================
+   ⑥  FINAL CTA
+   ============================================================ */
+.final { position: relative; overflow: hidden; text-align: center; }
+.final .wrap { position: relative; z-index: 1; }
+.final h2 .l2 { display: block; }
+.final p.sub {
+  margin-block: var(--lg) var(--xl);
+  font-size: clamp(15px, 1.8vw, 17px);
+  font-weight: 300;
+  color: var(--on-dark-soft);
+}
+.final p.sub b { font-weight: 700; color: var(--on-dark); }
+.final .micro { margin-top: var(--md); }
+.final-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% 120%, var(--surface-dark-elevated) 0%, transparent 62%);
+}
+
+/* ============================================================
+   ⑦  FOOTER
+   ============================================================ */
+footer { background: var(--surface-soft); padding-block: 64px; }
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--lg);
+  padding-bottom: var(--lg);
+  border-bottom: 1px solid var(--hairline);
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: var(--lg); }
+.foot-links a {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+  text-decoration: none;
+}
+.biz {
+  display: grid;
+  gap: 6px;
+  padding-block: var(--lg);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+.copyright {
+  padding-top: var(--md);
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+/* ============================================================
+   MOTION — 진입 페이드만. 블러·스케일 없음
+   ============================================================ */
+.rise {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .5s ease-out, transform .5s ease-out;
+}
+.rise.in { opacity: 1; transform: none; }
+.rise.d1 { transition-delay: .08s; }
+.rise.d2 { transition-delay: .16s; }
+.rise.d3 { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<header class="top-nav">
+  <div class="wrap-wide">
+    <a class="wordmark" href="#top">
+      <b>AH!GAEUN</b>
+      <span>아개운</span>
+    </a>
+    <nav class="nav-menu" aria-label="주요 메뉴">
+      <a href="#proof">임상 근거</a>
+      <a href="#benefits">세 단계 설계</a>
+      <a href="#voices">사용 후기</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <!-- TODO: 구매 링크 -->
+    <a class="btn btn-primary btn-compact" data-buy href="#">구매하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ ①  HERO — 다크 밴드 (페이지당 1회) ============ -->
+  <section class="hero band band-dark">
+    <div class="wrap grid">
+      <div>
+        <p class="label rise">Deep Scaling Shampoo</p>
+        <h1 class="display-xl rise d1">감고 나면,<span class="l2">아 개운.</span></h1>
+        <p class="sub rise d1">
+          두피에 쌓인 각질과 피지를 덜어내는 딥 스케일링 샴푸.<br>
+          두피 청정 효과 <b class="num">80%</b>, 피부 자극도 <b class="num">0.00</b>.
+        </p>
+        <div class="rise d2">
+          <!-- TODO: 구매 링크 -->
+          <a class="btn btn-primary" data-buy href="#">500ml 19,800원 · 지금 구매하기</a>
+          <div class="hero-micro">
+            <p class="stars"><i>★★★★★</i> 임상 참가자 개운함 만족도 <b class="num">100%</b></p>
+            <p class="caption">
+              무료배송 · 피부 자극 테스트 완료 ·
+              <span class="tbd">TODO: 교환/환불 정책</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        TODO: 이미지 교체 — HERO
+        규격 1200 × 1500 (4:5) · 제품 단독 컷 또는 사용 직후 표정 컷
+        연출: 화이트 스튜디오, 전체 실루엣, 그림자 없음
+        금지: 블루 계열 (PRD §9 — 일본 쿨링 매대 관용색)
+      -->
+      <div class="rise d2">
+        <figure class="plate hero-plate" role="img" aria-label="아개운 딥 스케일링 샴푸 500ml 제품 이미지">
+          <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="bottleBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"   stop-color="#20302A"/>
+                <stop offset="34%"  stop-color="#3D5449"/>
+                <stop offset="58%"  stop-color="#2A3D35"/>
+                <stop offset="100%" stop-color="#16211C"/>
+              </linearGradient>
+              <linearGradient id="capG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"   stop-color="#3A4C44"/>
+                <stop offset="45%"  stop-color="#5B7268"/>
+                <stop offset="100%" stop-color="#28352F"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="400" height="460" fill="#fafafa"/>
+            <!-- 스튜디오 바닥 헤어라인 -->
+            <line x1="40" y1="404" x2="360" y2="404" stroke="#e6e6e6" stroke-width="1"/>
+
+            <!-- 펌프 -->
+            <path d="M196 42 h10 v14 h34 a7 7 0 0 1 7 7 v6 h-10 v-3 h-31 v18 h-10 z" fill="url(#capG)"/>
+            <rect x="176" y="84" width="50" height="22" fill="url(#capG)"/>
+            <rect x="186" y="106" width="30" height="16" fill="#28352F"/>
+
+            <!-- 어깨 + 몸통 -->
+            <path d="M139 156 q0 -34 47 -34 h28 q47 0 47 34 z" fill="url(#bottleBody)"/>
+            <rect x="139" y="154" width="122" height="250" fill="url(#bottleBody)"/>
+
+            <!-- 라벨 밴드 -->
+            <rect x="139" y="222" width="122" height="112" fill="#ffffff"/>
+            <line x1="155" y1="248" x2="245" y2="248" stroke="#e6e6e6" stroke-width="1"/>
+            <text x="200" y="242" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="16" font-weight="700" fill="#262626">AH!GAEUN</text>
+            <text x="200" y="272" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="9" font-weight="700" letter-spacing="1.6" fill="#2F6A57">DEEP SCALING</text>
+            <text x="200" y="287" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="9" font-weight="700" letter-spacing="1.6" fill="#2F6A57">SHAMPOO</text>
+            <line x1="155" y1="303" x2="245" y2="303" stroke="#e6e6e6" stroke-width="1"/>
+            <text x="200" y="322" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="11" font-weight="300" letter-spacing="1" fill="#6b6b6b">500 ml</text>
+
+            <!-- 하이라이트 (얇은 광택 1줄) -->
+            <rect x="152" y="160" width="5" height="236" fill="#ffffff" opacity="0.13"/>
+          </svg>
+        </figure>
+        <p class="plate-note">임시 비주얼 · 실제 촬영 컷으로 교체 예정</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ②  SOCIAL PROOF — 수치 띠 ============ -->
+  <section class="proof band band-canvas" id="proof">
+    <div class="wrap">
+      <p class="label rise">Clinical Evidence</p>
+      <h2 class="display-lg rise d1">개운하다는 느낌,<br>임상으로 확인했습니다</h2>
+
+      <div class="specs rise d1">
+        <div class="spec-cell">
+          <span class="value num">80%</span>
+          <span class="key">두피 청정 효과</span>
+        </div>
+        <div class="spec-cell">
+          <span class="value num">0.00</span>
+          <span class="key">피부 자극도</span>
+        </div>
+        <div class="spec-cell">
+          <span class="value num">100%</span>
+          <span class="key">개운함 만족도</span>
+        </div>
+      </div>
+
+      <!-- TODO: 임상 각주 — 시험기관 / 피험자 수 / 기간 / 측정 방법 -->
+      <p class="footnote rise d1">
+        <span class="tbd">TODO</span>
+        시험기관 ○○○ · 피험자 ○명 · ○주 사용 시험 결과 · 측정 방법 ○○○
+      </p>
+
+      <!-- 와이어프레임 원안의 고객사 로고 8개 → 임상 검증 항목 8종 -->
+      <ul class="measures rise d2">
+        <li>두피 각질</li>
+        <li>두피 피지</li>
+        <li>두피 수분</li>
+        <li>두피 가려움</li>
+        <li>두피 냄새</li>
+        <li>두피 온도</li>
+        <li>초미세먼지 세정률</li>
+        <li>두피 장벽</li>
+      </ul>
+
+      <p class="close rise d2">여덟 가지를 재고, 하나로 답했습니다. — <b>개운함</b>.</p>
+    </div>
+  </section>
+
+  <!-- ============ ③  BENEFITS ============ -->
+  <section class="benefits band band-soft" id="benefits">
+    <div class="wrap">
+      <div class="head rise">
+        <p class="label">How It Works</p>
+        <h2 class="display-lg">개운함은 우연이 아닙니다</h2>
+        <p class="lead">덜어내고, 가라앉히고, 붙잡아둡니다. 세 단계로 설계했습니다.</p>
+      </div>
+
+      <!-- 블록 ① 덜어냄 -->
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 01 · 덜어냄</p>
+          <h3 class="display-md">모공 속에 남은 것까지<br>밀어냅니다</h3>
+          <p>
+            각질과 피지는 두피 표면이 아니라 모공 <b>안쪽</b>에 쌓입니다.
+            일반 샴푸의 거품은 그 안까지 들어가지 못합니다.
+            미세 거품이 모공 속으로 파고들어, 문지르지 않고 굳은 각질을 풀어냅니다.
+          </p>
+          <div class="chips">
+            <span class="chip">마이크로 스케일링 기술</span>
+            <span class="chip">초미세먼지 세정률 임상 완료</span>
+          </div>
+        </div>
+        <!--
+          TODO: 이미지 교체 — STEP 01
+          규격 1200 × 750 (16:10) · 미세 거품 클로즈업 또는 모공 단면 일러스트
+        -->
+        <div class="rise d1">
+          <figure class="plate step-plate" role="img" aria-label="미세 거품이 모공 안쪽으로 들어가 각질을 풀어내는 단면 도해">
+            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="480" height="300" fill="#fafafa"/>
+
+              <!-- 진피층 -->
+              <rect x="0" y="176" width="480" height="124" fill="#ebebeb"/>
+              <line x1="0" y1="212" x2="480" y2="212" stroke="#dcdcdc" stroke-width="1"/>
+              <line x1="0" y1="246" x2="480" y2="246" stroke="#dcdcdc" stroke-width="1"/>
+              <line x1="0" y1="278" x2="480" y2="278" stroke="#dcdcdc" stroke-width="1"/>
+
+              <!-- 표면(각질층) -->
+              <rect x="0" y="164" width="480" height="12" fill="#cfd4d1"/>
+
+              <!-- 모공 — 표면에서 아래로 파인 깔때기 -->
+              <path d="M214 164 L226 250 h28 l12 -86 z" fill="#ffffff"/>
+              <path d="M214 164 L226 250 h28 l12 -86" fill="none" stroke="#b9c0bc" stroke-width="1.5"/>
+
+              <!-- 모공 속 굳은 각질·피지 -->
+              <path d="M228 240 h24 l-4 -22 h-16 z" fill="#b5aa96"/>
+              <circle cx="238" cy="212" r="5.5" fill="#c3b7a1"/>
+              <circle cx="248" cy="200" r="4" fill="#c3b7a1"/>
+
+              <!-- 모발 -->
+              <path d="M240 164 C 236 120, 252 96, 244 62" fill="none" stroke="#3E4844" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M300 164 C 306 126, 292 104, 302 74" fill="none" stroke="#8b918e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M176 164 C 170 128, 186 106, 178 78" fill="none" stroke="#8b918e" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- 표면 각질 조각 -->
+              <path d="M96 164 l16 -7 l9 7 z" fill="#c3b7a1"/>
+              <path d="M356 164 l14 -6 l8 6 z" fill="#c3b7a1"/>
+
+              <!-- 미세 거품 — 위에서 모공 안으로 -->
+              <g fill="none" stroke="#2F6A57" stroke-width="1.6">
+                <circle cx="240" cy="196" r="7"/>
+                <circle cx="232" cy="178" r="9"/>
+                <circle cx="250" cy="176" r="6"/>
+                <circle cx="238" cy="140" r="12"/>
+                <circle cx="266" cy="130" r="8"/>
+                <circle cx="212" cy="126" r="9"/>
+                <circle cx="292" cy="146" r="6"/>
+                <circle cx="188" cy="146" r="6"/>
+                <circle cx="330" cy="122" r="10"/>
+                <circle cx="146" cy="128" r="8"/>
+                <circle cx="384" cy="146" r="6"/>
+                <circle cx="106" cy="150" r="5"/>
+              </g>
+
+              <!-- 침투 방향 -->
+              <path d="M240 100 v34" stroke="#2F6A57" stroke-width="1.4" stroke-dasharray="4 4"/>
+              <path d="M236 132 l4 6 l4 -6" fill="none" stroke="#2F6A57" stroke-width="1.4"/>
+
+              <text x="286" y="252" font-family="Inter, sans-serif" font-size="10"
+                    font-weight="700" letter-spacing="1.5" fill="#6b6b6b">PORE</text>
+            </svg>
+          </figure>
+          <p class="plate-note">임시 도해 · 실제 촬영 컷으로 교체 예정</p>
+        </div>
+      </article>
+
+      <!-- 블록 ② 가라앉힘 -->
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 02 · 가라앉힘</p>
+          <h3 class="display-md">찌르지 않고<br>개운해집니다</h3>
+          <p>
+            강한 멘톨은 순간 시원하지만, 두피는 그걸 자극으로 받아들입니다.
+            아개운은 농도를 낮춘 멘톨에 <span class="tbd">TODO: 진정 성분명</span>를 더했습니다.
+            따갑지 않게 열감과 가려움만 가라앉힙니다.
+          </p>
+          <div class="chips">
+            <span class="chip">저자극 개운 포뮬러</span>
+            <span class="chip">피부 자극도 0.00</span>
+          </div>
+        </div>
+        <!--
+          TODO: 이미지 교체 — STEP 02
+          규격 1200 × 750 (16:10) · 두피 온도 변화 또는 진정 성분 비주얼
+          금지: 블루 계열 — 시원함을 파란색으로 표현하지 않는다
+        -->
+        <div class="rise d1">
+          <figure class="plate step-plate" role="img" aria-label="강한 자극으로 열이 오른 두피와 아개운 사용 후 가라앉은 두피의 비교 도해">
+            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="heat" cx="50%" cy="62%" r="52%">
+                  <stop offset="0%"   stop-color="#C4763F" stop-opacity="0.72"/>
+                  <stop offset="52%"  stop-color="#D9A06E" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#D9A06E" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="calm" cx="50%" cy="62%" r="52%">
+                  <stop offset="0%"   stop-color="#2F6A57" stop-opacity="0.30"/>
+                  <stop offset="55%"  stop-color="#2F6A57" stop-opacity="0.12"/>
+                  <stop offset="100%" stop-color="#2F6A57" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <rect width="480" height="300" fill="#fafafa"/>
+              <line x1="240" y1="34" x2="240" y2="266" stroke="#e6e6e6" stroke-width="1"/>
+
+              <!-- 좌: 강한 자극 -->
+              <text x="52" y="52" font-family="Inter, sans-serif" font-size="10"
+                    font-weight="700" letter-spacing="1.5" fill="#9a9a9a">STRONG MENTHOL</text>
+              <circle cx="120" cy="168" r="82" fill="url(#heat)"/>
+              <rect x="46" y="208" width="148" height="9" fill="#cfd4d1"/>
+              <rect x="46" y="217" width="148" height="34" fill="#ebebeb"/>
+              <g stroke="#C4763F" stroke-width="2" stroke-linecap="round" fill="none">
+                <path d="M96 122 c 8 -10, -8 -20, 0 -30"/>
+                <path d="M120 112 c 8 -10, -8 -20, 0 -30"/>
+                <path d="M144 122 c 8 -10, -8 -20, 0 -30"/>
+              </g>
+              <g stroke="#C4763F" stroke-width="2" stroke-linecap="round">
+                <path d="M74 190 l-14 -14"/><path d="M166 190 l14 -14"/>
+                <path d="M120 196 v-20"/>
+              </g>
+
+              <!-- 우: 아개운 -->
+              <text x="292" y="52" font-family="Inter, sans-serif" font-size="10"
+                    font-weight="700" letter-spacing="1.5" fill="#2F6A57">AH!GAEUN</text>
+              <circle cx="360" cy="168" r="82" fill="url(#calm)"/>
+              <rect x="286" y="208" width="148" height="9" fill="#cfd4d1"/>
+              <rect x="286" y="217" width="148" height="34" fill="#ebebeb"/>
+              <g stroke="#2F6A57" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M312 150 q 24 -14 48 0 t 48 0"/>
+                <path d="M312 174 q 24 -14 48 0 t 48 0"/>
+                <path d="M320 198 q 20 -12 40 0 t 40 0"/>
+              </g>
+            </svg>
+          </figure>
+          <p class="plate-note">임시 도해 · 실제 촬영 컷으로 교체 예정</p>
+        </div>
+      </article>
+
+      <!-- 블록 ③ 붙잡아둠 -->
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 03 · 붙잡아둠</p>
+          <h3 class="display-md">덜어낸 다음이<br>더 중요합니다</h3>
+          <p>
+            씻어내기만 하면 두피는 다시 건조해지고, 가려움은 돌아옵니다.
+            <span class="tbd">TODO: 장벽 성분명</span>가 세정 후 수분 보호막을 만들어 두피 장벽을 되돌립니다.
+            비운 자리를 비워두지 않는 설계입니다.
+          </p>
+          <div class="chips">
+            <span class="chip">두피 장벽 회복 케어</span>
+            <span class="chip">두피 수분·장벽 개선 임상 완료</span>
+          </div>
+        </div>
+        <!--
+          TODO: 이미지 교체 — STEP 03
+          규격 1200 × 750 (16:10) · 수분 보호막 · 두피 장벽 컨셉 컷
+        -->
+        <div class="rise d1">
+          <figure class="plate step-plate" role="img" aria-label="세정 후 수분 보호막이 두피 표면에 형성된 단면 도해">
+            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="film" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stop-color="#2F6A57" stop-opacity="0.20"/>
+                  <stop offset="100%" stop-color="#2F6A57" stop-opacity="0.03"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="480" height="300" fill="#fafafa"/>
+
+              <!-- 진피층 -->
+              <rect x="0" y="196" width="480" height="104" fill="#ebebeb"/>
+              <line x1="0" y1="228" x2="480" y2="228" stroke="#dcdcdc" stroke-width="1"/>
+              <line x1="0" y1="262" x2="480" y2="262" stroke="#dcdcdc" stroke-width="1"/>
+
+              <!-- 정돈된 각질층 (벽돌 결) -->
+              <rect x="0" y="182" width="480" height="14" fill="#cfd4d1"/>
+              <g stroke="#fafafa" stroke-width="1.5">
+                <path d="M40 182 v14"/><path d="M110 182 v14"/><path d="M180 182 v14"/>
+                <path d="M250 182 v14"/><path d="M320 182 v14"/><path d="M390 182 v14"/>
+                <path d="M450 182 v14"/>
+              </g>
+
+              <!-- 수분 보호막 -->
+              <path d="M0 182 L0 148 Q120 130 240 148 T480 148 L480 182 Z" fill="url(#film)"/>
+              <path d="M0 148 Q120 130 240 148 T480 148" fill="none" stroke="#2F6A57" stroke-width="2"/>
+
+              <!-- 막 아래에 붙잡힌 수분 -->
+              <g fill="#2F6A57" opacity="0.55">
+                <circle cx="72"  cy="168" r="5"/>
+                <circle cx="134" cy="162" r="4"/>
+                <circle cx="196" cy="170" r="6"/>
+                <circle cx="262" cy="164" r="4.5"/>
+                <circle cx="326" cy="170" r="5.5"/>
+                <circle cx="392" cy="163" r="4"/>
+                <circle cx="440" cy="169" r="5"/>
+              </g>
+
+              <!-- 막 위로 빠져나가려다 막힌 수분 -->
+              <g stroke="#2F6A57" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.5">
+                <path d="M196 142 v-22"/><path d="M326 142 v-22"/>
+              </g>
+              <g stroke="#2F6A57" stroke-width="1.4" opacity="0.5">
+                <path d="M188 128 l8 -8 l8 8"/><path d="M318 128 l8 -8 l8 8"/>
+              </g>
+
+              <!-- 모발 -->
+              <path d="M96 182 C 90 142, 106 118, 98 88" fill="none" stroke="#3E4844" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M368 182 C 374 146, 360 122, 370 94" fill="none" stroke="#8b918e" stroke-width="2" stroke-linecap="round"/>
+
+              <text x="30" y="118" font-family="Inter, sans-serif" font-size="10"
+                    font-weight="700" letter-spacing="1.5" fill="#2F6A57">MOISTURE BARRIER</text>
+            </svg>
+          </figure>
+          <p class="plate-note">임시 도해 · 실제 촬영 컷으로 교체 예정</p>
+        </div>
+      </article>
+
+      <!-- 반복 CTA -->
+      <div class="step-cta rise">
+        <h3 class="display-md">세 단계를 한 번에.</h3>
+        <!-- TODO: 구매 링크 -->
+        <a class="btn btn-primary" data-buy href="#">딥 스케일링 샴푸 500ml · 19,800원 구매하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ④  SOCIAL PROOF — 후기 ============ -->
+  <section class="voices band band-canvas" id="voices">
+    <div class="wrap">
+      <p class="label rise">Voices</p>
+      <h2 class="display-lg rise d1">먼저 써본 사람들의 첫마디</h2>
+
+      <!--
+        TODO: 후기 3건 교체 — PRD §7-④
+          1순위 임상 참가자 후기 (동의서에 인용·마케팅 활용 동의 항목 포함 필수)
+          2순위 출시 전 체험단 50명 (30~40대 남녀 각 25명, 2주 사용)
+          폴백  후기 확보 실패 시 임상 결과 상세 카드 3장으로 대체
+                (항목명 · 개선 수치 · 측정 방법)
+        ※ 후기를 지어내지 않는다 (PRD §5-6, §12).
+        인물 사진 규격: 400 × 400 (1:1) 원형 크롭
+      -->
+      <div class="cards">
+        <article class="card rise d1">
+          <div class="card-top">
+            <span class="avatar">PHOTO</span>
+            <span class="qmark" aria-hidden="true">&rdquo;</span>
+          </div>
+          <p class="slot">[ 후기 확보 필요 ]<br>질문 — “쓰기 전에는 두피가 어땠나요?”</p>
+          <p class="who">○○○ · 30대 · 지성두피</p>
+        </article>
+        <article class="card rise d2">
+          <div class="card-top">
+            <span class="avatar">PHOTO</span>
+            <span class="qmark" aria-hidden="true">&rdquo;</span>
+          </div>
+          <p class="slot">[ 후기 확보 필요 ]<br>질문 — “다른 샴푸와 뭐가 달랐나요?”</p>
+          <p class="who">○○○ · 40대 · 비듬 고민</p>
+        </article>
+        <article class="card rise d3">
+          <div class="card-top">
+            <span class="avatar">PHOTO</span>
+            <span class="qmark" aria-hidden="true">&rdquo;</span>
+          </div>
+          <p class="slot">[ 후기 확보 필요 ]<br>질문 — “언제 처음 달라졌다고 느꼈나요?”</p>
+          <p class="who">○○○ · 30대 · 두피 가려움</p>
+        </article>
+      </div>
+
+      <div class="voices-cta rise d3">
+        <!-- TODO: 구매 링크 -->
+        <a class="btn btn-primary" data-buy href="#">나도 개운해지기 · 19,800원</a>
+        <p class="caption">후기는 확보 즉시 교체합니다. 지어낸 후기를 싣지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ⑤  FAQ ============ -->
+  <section class="faq band band-soft" id="faq">
+    <div class="wrap">
+      <p class="label rise">FAQ</p>
+      <h2 class="display-lg rise d1">사기 전에 궁금한 것들</h2>
+
+      <div class="faq-list rise d1">
+        <details>
+          <summary>매일 써도 되나요?</summary>
+          <p>됩니다. 딥 스케일링이라는 이름 때문에 주 1~2회 쓰는 각질 제거제로 오해하기 쉽지만, 매일 쓰는 데일리 샴푸입니다. 피부 자극도 0.00으로 검증했습니다.</p>
+        </details>
+        <details>
+          <summary>예전에 두피 샴푸를 썼다가 따가웠어요.</summary>
+          <p>강한 멘톨 때문일 가능성이 큽니다. 아개운은 멘톨 농도를 낮추고 <span class="tbd">TODO: 진정 성분명</span>로 진정 단계를 따로 뒀습니다. 순간의 강한 자극 대신 편안한 개운함을 목표로 만들었습니다.</p>
+        </details>
+        <details>
+          <summary>비듬이 심한데 효과가 있나요?</summary>
+          <p>두피 각질과 피지를 덜어내 비듬이 생기는 환경을 개선합니다. 다만 지루성 피부염 등 질환으로 인한 비듬은 의약품 영역이므로 피부과 진료를 권합니다.</p>
+        </details>
+        <details>
+          <summary>탈모에도 도움이 되나요?</summary>
+          <p>이 제품은 두피 청정 목적입니다. 탈모 증상 완화 기능성은 별도 제품에서 다룰 예정입니다. <span class="tbd">TODO: 아개운 바이오틴 액티브 샴푸 링크</span></p>
+        </details>
+        <details>
+          <summary>향이 강한가요?</summary>
+          <p><span class="tbd">TODO: 향 확정 필요</span></p>
+        </details>
+        <details>
+          <summary>500ml면 얼마나 쓰나요?</summary>
+          <p>1회 펌핑 기준 약 <span class="tbd">TODO</span>회, 하루 한 번 사용 시 약 <span class="tbd">TODO</span>개월입니다. 하루 약 <span class="tbd">TODO</span>원인 셈입니다.</p>
+        </details>
+        <details>
+          <summary>염색모나 펌모에도 쓸 수 있나요?</summary>
+          <p><span class="tbd">TODO: 확인 필요</span></p>
+        </details>
+        <details>
+          <summary>배송은 얼마나 걸리나요?</summary>
+          <p><span class="tbd">TODO: 배송 / 교환 / 환불 정책</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ⑥  FINAL CTA — 다크 밴드 ============ -->
+  <section class="final band band-dark">
+    <div class="final-deco" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="display-lg rise">오늘 밤,<span class="l2">아 개운.</span></h2>
+      <p class="sub rise d1">
+        두피 청정 효과 <b class="num">80%</b>, 피부 자극도 <b class="num">0.00</b>.<br>
+        아개운 딥 스케일링 샴푸 500ml
+      </p>
+      <!-- TODO: 구매 링크 -->
+      <a class="btn btn-primary rise d2" data-buy href="#">19,800원 · 구매하기</a>
+      <p class="caption micro rise d2">
+        무료배송 · <span class="tbd">TODO: 교환/환불 정책</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ ⑦  FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="wordmark" href="#top">
+        <b>AH!GAEUN</b>
+        <span>아개운</span>
+      </a>
+      <nav class="foot-links" aria-label="약관">
+        <a href="#">이용약관</a>
+        <a href="#">개인정보처리방침</a>
+      </nav>
+    </div>
+
+    <!-- TODO: 전자상거래법 필수 표기 — 누락 시 법적 문제 (PRD §7-⑦, §11-7) -->
+    <div class="biz">
+      <span>상호 ○○○ · 대표자 ○○○ · 사업자등록번호 ○○○-○○-○○○○○</span>
+      <span>통신판매업 신고번호 제○○○○-○○○○-○○○○호</span>
+      <span>사업장 주소 ○○○ · 대표전화 ○○○ · 이메일 ○○○</span>
+      <span>화장품책임판매업자 ○○○ · 제조업자 ○○○</span>
+      <span>개인정보보호책임자 ○○○</span>
+    </div>
+
+    <p class="copyright">© 2026 아개운 (AGW). All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".rise");
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+
+  items.forEach(function (el) { io.observe(el); });
+
+  // 히어로는 진입 즉시 재생
+  requestAnimationFrame(function () {
+    document.querySelectorAll(".hero .rise").forEach(function (el) {
+      el.classList.add("in");
+      io.unobserve(el);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "src": "/", "dest": "/bmw.html" },
+    { "src": "/classic", "dest": "/index.html" },
+    { "handle": "filesystem" }
+  ]
+}

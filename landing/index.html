@@ -1,0 +1,930 @@
+<title>아개운 딥 스케일링 샴푸</title>
+
+<!--
+  ============================================================
+  아개운 딥 스케일링 샴푸 — 랜딩페이지
+  PRD: docs/PRD_아개운_딥스케일링샴푸_랜딩페이지.md
+
+  ▶ 게시 전 반드시 교체할 것 (파일 내 "TODO:" 로 검색)
+    1. 구매 링크        — a[data-buy] 의 href (현재 "#")
+    2. 제품 이미지      — figure.shot 내부 (현재 플레이스홀더)
+    3. 임상 각주        — 시험기관 / 피험자 수 / 기간 / 측정 방법
+    4. 성분명 2종       — 진정 성분, 장벽 성분
+    5. 후기 3건         — section#voices (현재 확보 대기 상태로 표시됨)
+    6. 사업자 정보      — footer (전자상거래법 필수 표기)
+    7. 교환/환불 정책   — 히어로·최종CTA 마이크로카피, FAQ 8번
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ============================================================
+   TOKENS
+   청자 비색(celadon) 계열. 중성색은 순회색이 아니라 초록으로 기운다.
+   ============================================================ */
+:root {
+  --ground:      #F4F6F4;
+  --surface:     #FFFFFF;
+  --surface-2:   #E9EDEA;
+  --ink:         #161B18;
+  --ink-2:       #3E4844;
+  --ink-3:       #6B7772;
+  --line:        #D5DCD7;
+  --line-strong: #B9C4BD;
+  --accent:      #2F6A57;
+  --accent-lift: #3E8069;
+  --accent-soft: #E2EBE6;
+  --on-accent:   #FFFFFF;
+  --shadow:      0 1px 2px rgba(22,27,24,.04), 0 8px 24px -12px rgba(22,27,24,.14);
+
+  --display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --body:    "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+
+  --pad: clamp(1.25rem, 5vw, 2.5rem);
+  --maxw: 1120px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #111614;
+    --surface:     #191F1C;
+    --surface-2:   #222A26;
+    --ink:         #ECF1EE;
+    --ink-2:       #B2BDB8;
+    --ink-3:       #7E8B85;
+    --line:        #2B3430;
+    --line-strong: #3C4741;
+    --accent:      #7FBAA2;
+    --accent-lift: #98CBB5;
+    --accent-soft: #1D2A25;
+    --on-accent:   #0D1411;
+    --shadow:      0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #111614;
+  --surface:     #191F1C;
+  --surface-2:   #222A26;
+  --ink:         #ECF1EE;
+  --ink-2:       #B2BDB8;
+  --ink-3:       #7E8B85;
+  --line:        #2B3430;
+  --line-strong: #3C4741;
+  --accent:      #7FBAA2;
+  --accent-lift: #98CBB5;
+  --accent-soft: #1D2A25;
+  --on-accent:   #0D1411;
+  --shadow:      0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* 라벨 — 모노. 실험 기록지 질감. */
+.label {
+  font-family: var(--mono);
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.note {
+  font-family: var(--mono);
+  font-size: .6875rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+  letter-spacing: .01em;
+}
+
+/* 미확정 항목 표시 — 게시 전 제거 대상 */
+.tbd {
+  font-family: var(--mono);
+  font-size: .85em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: .1em .45em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  padding: 1.05rem 1.9rem;
+  border-radius: 2px;
+  transition: background .18s ease, transform .18s ease;
+}
+.cta:hover { background: var(--accent-lift); transform: translateY(-1px); }
+.cta:active { transform: translateY(0); }
+.cta .price {
+  font-family: var(--mono);
+  font-size: .875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: .82;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.masthead {
+  border-bottom: 1px solid var(--line);
+  background: var(--ground);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.masthead .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-decoration: none;
+}
+.wordmark b {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: .06em;
+}
+.wordmark span {
+  font-family: var(--body);
+  font-size: .6875rem;
+  font-weight: 400;
+  letter-spacing: .3em;
+  color: var(--ink-3);
+  margin-top: .35rem;
+}
+.masthead .cta { padding: .7rem 1.2rem; font-size: .875rem; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .hero .wrap { grid-template-columns: 1.02fr .98fr; }
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 9.5vw, 5rem);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  margin-block: 1.6rem 1.8rem;
+}
+.hero h1 .l2 { color: var(--accent); display: block; }
+
+.hero .sub {
+  font-size: clamp(1rem, 2.4vw, 1.125rem);
+  color: var(--ink-2);
+  max-width: 34ch;
+  margin-bottom: 2.2rem;
+}
+.hero .sub b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.hero-micro {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+.stars {
+  font-family: var(--mono);
+  font-size: .8125rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.stars i {
+  color: var(--accent);
+  font-style: normal;
+  letter-spacing: .1em;
+}
+.stars b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* 이미지 플레이스홀더 — 회색 박스가 아니라 의도된 프레임 */
+.shot {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line-strong);
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 11px, var(--accent-soft) 11px 12px),
+    var(--surface);
+  display: grid;
+  place-content: center;
+  gap: .4rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+.shot figcaption { font-family: var(--mono); font-size: .75rem; color: var(--ink-3); line-height: 1.9; }
+.shot figcaption b { display: block; color: var(--ink-2); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; font-size: .6875rem; }
+.shot.wide { aspect-ratio: 4 / 3; }
+
+/* ============================================================
+   PROOF — 임상 수치 띠
+   ============================================================ */
+.proof {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+.proof h2 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  max-width: 16ch;
+  margin-block: 1rem 3rem;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 700px) { .figures { grid-template-columns: repeat(3, 1fr); } }
+
+.figures div {
+  border-bottom: 1px solid var(--line);
+  padding: 1.75rem .25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+@media (min-width: 700px) {
+  .figures div { border-bottom: none; padding-block: 2.25rem; }
+  .figures div + div { border-left: 1px solid var(--line); padding-left: 2rem; }
+}
+.figures strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 7vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.figures span { font-size: .9375rem; color: var(--ink-2); }
+
+.footnote {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* 임상 검증 항목 8 — 와이어프레임의 로고 슬롯 자리 */
+.measures {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+@media (min-width: 760px) { .measures { grid-template-columns: repeat(4, 1fr); } }
+.measures li {
+  background: var(--surface);
+  padding: 1.1rem 1rem;
+  font-size: .875rem;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.measures li::before {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.proof .close {
+  margin-top: 2.5rem;
+  font-family: var(--display);
+  font-size: clamp(1.125rem, 3vw, 1.4rem);
+  color: var(--ink);
+}
+.proof .close b { color: var(--accent); font-weight: 700; }
+
+/* ============================================================
+   BENEFITS — 여백이 아래로 갈수록 넓어진다
+   ============================================================ */
+.benefits { padding-block: clamp(4rem, 10vw, 8rem); }
+.benefits > .wrap > header { max-width: 40ch; margin-bottom: clamp(3rem, 7vw, 5rem); }
+.benefits > .wrap > header h2 {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  margin-block: 1rem .9rem;
+}
+.benefits > .wrap > header p { color: var(--ink-2); font-size: 1.0625rem; }
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 880px) {
+  .step { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(even) .step-copy { order: 2; }
+}
+.step:nth-child(1) { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.step:nth-child(2) { padding-bottom: clamp(3.25rem, 6.5vw, 5rem); }
+.step:nth-child(3) { padding-bottom: clamp(4rem, 8vw, 6.5rem); }
+
+.step-copy h3 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  margin-block: .85rem 1.1rem;
+}
+.step-copy p { color: var(--ink-2); max-width: 42ch; }
+.step-copy .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+.step-copy .tags span {
+  font-family: var(--mono);
+  font-size: .6875rem;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  border: 1px solid var(--line-strong);
+  padding: .35rem .7rem;
+  border-radius: 2px;
+}
+
+.step-cta {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.step-cta h3 { font-size: clamp(1.5rem, 4vw, 2rem); }
+
+/* ============================================================
+   VOICES — 후기 (자산 확보 대기)
+   ============================================================ */
+.voices {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+.voices h2 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); margin-block: 1rem 2.75rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 820px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  border: 1px dashed var(--line-strong);
+  background: var(--ground);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 17rem;
+}
+.card .quote {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  line-height: .6;
+  color: var(--accent);
+  height: 1rem;
+}
+.card .slot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: .8125rem;
+  line-height: 1.9;
+}
+.card .who {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--ink-3);
+}
+
+.voices .cta { margin-top: 2.75rem; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq { padding-block: clamp(4rem, 10vw, 8rem); }
+.faq h2 { font-size: clamp(1.75rem, 4.5vw, 2.5rem); margin-block: 1rem 2.5rem; }
+.faq dl { margin: 0; border-top: 1px solid var(--line); }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.4rem;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  transition: color .15s ease;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--accent); }
+.faq summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--accent);
+  flex: none;
+  transition: transform .2s ease;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p {
+  color: var(--ink-2);
+  max-width: 62ch;
+  padding-bottom: 1.6rem;
+  font-size: .9688rem;
+}
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+.final {
+  background: var(--accent-soft);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(4.5rem, 11vw, 8.5rem);
+  text-align: center;
+}
+.final h2 {
+  font-size: clamp(2.5rem, 8vw, 4.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  margin-block: 0 1.5rem;
+}
+.final h2 .l2 { color: var(--accent); display: block; }
+.final p {
+  color: var(--ink-2);
+  margin-bottom: 2.25rem;
+  font-size: 1.0625rem;
+}
+.final p b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.final .note { margin-top: 1.25rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: var(--ground);
+  border-top: 1px solid var(--line);
+  padding-block: 3rem 4rem;
+}
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.foot-links a {
+  font-size: .875rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.foot-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.biz { margin-top: 2rem; display: grid; gap: .4rem; }
+.copyright {
+  margin-top: 2rem;
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+}
+
+/* ============================================================
+   MOTION — 흐릿함이 걷히며 선명해진다
+   ============================================================ */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  transition: opacity .75s cubic-bezier(.22,.61,.36,1),
+              transform .75s cubic-bezier(.22,.61,.36,1),
+              filter .75s cubic-bezier(.22,.61,.36,1);
+}
+.rise.in { opacity: 1; transform: none; filter: blur(0); }
+.rise.d1 { transition-delay: .1s; }
+.rise.d2 { transition-delay: .22s; }
+.rise.d3 { transition-delay: .34s; }
+.rise.d4 { transition-delay: .46s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; filter: none; transition: none; }
+  .cta { transition: none; }
+  * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="#top">
+      <b>AH!GAEUN</b>
+      <span>아개운</span>
+    </a>
+    <!-- TODO: 구매 링크 -->
+    <a class="cta" data-buy href="#">구매하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ①  HERO ------------------------------------------------ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="label rise d1">Deep Scaling Shampoo</p>
+        <h1 class="rise d2">감고 나면,<span class="l2">아 개운.</span></h1>
+        <p class="sub rise d3">
+          두피에 쌓인 각질과 피지를 덜어내는 딥 스케일링 샴푸.
+          두피 청정 효과 <b>80%</b>, 피부 자극도 <b>0.00</b>.
+        </p>
+        <div class="rise d4">
+          <!-- TODO: 구매 링크 -->
+          <a class="cta" data-buy href="#">지금 구매하기 <span class="price">500ml · 19,800원</span></a>
+          <div class="hero-micro">
+            <p class="stars"><i>★★★★★</i> 임상 참가자 개운함 만족도 <b>100%</b></p>
+            <p class="note">무료배송 · 피부 자극 테스트 완료 · <span class="tbd">TODO: 교환/환불 정책</span></p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="shot rise d3">
+        <figcaption>
+          <b>Hero Image</b>
+          제품 단독 컷 또는 사용 직후 표정 컷<br>
+          권장 1200 × 1500 · 블루 계열 지양
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ②  PROOF ----------------------------------------------- -->
+  <section class="proof">
+    <div class="wrap">
+      <p class="label rise">Clinical Evidence</p>
+      <h2 class="rise d1">개운하다는 느낌,<br>임상으로 확인했습니다</h2>
+
+      <div class="figures rise d2">
+        <div>
+          <strong>80%</strong>
+          <span>두피 청정 효과</span>
+        </div>
+        <div>
+          <strong>0.00</strong>
+          <span>피부 자극도</span>
+        </div>
+        <div>
+          <strong>100%</strong>
+          <span>개운함 만족도</span>
+        </div>
+      </div>
+
+      <p class="note footnote rise d2">
+        <!-- TODO: 임상 각주 -->
+        <span class="tbd">TODO</span> 시험기관 ○○○ · 피험자 ○명 · ○주 사용 시험 결과 · 측정 방법 ○○○
+      </p>
+
+      <ul class="measures rise d3">
+        <li>두피 각질</li>
+        <li>두피 피지</li>
+        <li>두피 수분</li>
+        <li>두피 가려움</li>
+        <li>두피 냄새</li>
+        <li>두피 온도</li>
+        <li>초미세먼지 세정률</li>
+        <li>두피 장벽</li>
+      </ul>
+
+      <p class="close rise d3">여덟 가지를 재고, 하나로 답했습니다. — <b>개운함</b>.</p>
+    </div>
+  </section>
+
+  <!-- ③  BENEFITS -------------------------------------------- -->
+  <section class="benefits">
+    <div class="wrap">
+      <header class="rise">
+        <p class="label">How It Works</p>
+        <h2>개운함은 우연이 아닙니다</h2>
+        <p>덜어내고, 가라앉히고, 붙잡아둡니다. 세 단계로 설계했습니다.</p>
+      </header>
+
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 01 — 덜어냄</p>
+          <h3>모공 속에 남은 것까지 밀어냅니다</h3>
+          <p>
+            각질과 피지는 두피 표면이 아니라 모공 <strong>안쪽</strong>에 쌓입니다.
+            일반 샴푸의 거품은 그 안까지 들어가지 못합니다.
+            미세 거품이 모공 속으로 파고들어, 문지르지 않고 굳은 각질을 풀어냅니다.
+          </p>
+          <div class="tags">
+            <span>마이크로 스케일링 기술</span>
+            <span>초미세먼지 세정률 임상 완료</span>
+          </div>
+        </div>
+        <figure class="shot wide rise d1">
+          <figcaption><b>Step 01</b>미세 거품 클로즈업 · 모공 단면 일러스트</figcaption>
+        </figure>
+      </article>
+
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 02 — 가라앉힘</p>
+          <h3>찌르지 않고 개운해집니다</h3>
+          <p>
+            강한 멘톨은 순간 시원하지만, 두피는 그걸 자극으로 받아들입니다.
+            아개운은 농도를 낮춘 멘톨에 <span class="tbd">TODO: 진정 성분명</span>을 더했습니다.
+            따갑지 않게 열감과 가려움만 가라앉힙니다.
+          </p>
+          <div class="tags">
+            <span>저자극 개운 포뮬러</span>
+            <span>피부 자극도 0.00</span>
+          </div>
+        </div>
+        <figure class="shot wide rise d1">
+          <figcaption><b>Step 02</b>두피 온도 변화 · 진정 성분 비주얼</figcaption>
+        </figure>
+      </article>
+
+      <article class="step">
+        <div class="step-copy rise">
+          <p class="label">Step 03 — 붙잡아둠</p>
+          <h3>덜어낸 다음이 더 중요합니다</h3>
+          <p>
+            씻어내기만 하면 두피는 다시 건조해지고, 가려움은 돌아옵니다.
+            <span class="tbd">TODO: 장벽 성분명</span>이 세정 후 수분 보호막을 만들어 두피 장벽을 되돌립니다.
+            비운 자리를 비워두지 않는 설계입니다.
+          </p>
+          <div class="tags">
+            <span>두피 장벽 회복 케어</span>
+            <span>두피 수분·장벽 개선 임상 완료</span>
+          </div>
+        </div>
+        <figure class="shot wide rise d1">
+          <figcaption><b>Step 03</b>수분 보호막 · 두피 장벽 컨셉 컷</figcaption>
+        </figure>
+      </article>
+
+      <div class="step-cta rise">
+        <h3>세 단계를 한 번에.</h3>
+        <!-- TODO: 구매 링크 -->
+        <a class="cta" data-buy href="#">딥 스케일링 샴푸 구매하기 <span class="price">500ml · 19,800원</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④  VOICES ---------------------------------------------- -->
+  <section class="voices" id="voices">
+    <div class="wrap">
+      <p class="label rise">Voices</p>
+      <h2 class="rise d1">먼저 써본 사람들의 첫마디</h2>
+
+      <!--
+        TODO: 후기 3건 교체
+        1순위 — 임상 참가자 후기 (동의서에 인용 동의 항목 포함 필수)
+        2순위 — 출시 전 체험단 50명 (30~40대 남녀 각 25명, 2주 사용)
+        폴백  — 후기 확보 실패 시 임상 결과 상세 카드 3장으로 대체
+        ※ 후기를 지어내지 않는다.
+      -->
+      <div class="cards">
+        <article class="card rise d1">
+          <p class="quote">&rdquo;</p>
+          <p class="slot">[ 후기 확보 필요 ]<br>쓰기 전 두피 상태 → 달라진 시점</p>
+          <p class="who">○○○ · 30대 · 지성 두피</p>
+        </article>
+        <article class="card rise d2">
+          <p class="quote">&rdquo;</p>
+          <p class="slot">[ 후기 확보 필요 ]<br>다른 샴푸와 무엇이 달랐는지</p>
+          <p class="who">○○○ · 40대 · 비듬 고민</p>
+        </article>
+        <article class="card rise d3">
+          <p class="quote">&rdquo;</p>
+          <p class="slot">[ 후기 확보 필요 ]<br>어떤 사람에게 추천하고 싶은지</p>
+          <p class="who">○○○ · 30대 · 두피 가려움</p>
+        </article>
+      </div>
+
+      <!-- TODO: 구매 링크 -->
+      <a class="cta rise d3" data-buy href="#">나도 개운해지기 <span class="price">19,800원</span></a>
+    </div>
+  </section>
+
+  <!-- ⑤  FAQ ------------------------------------------------- -->
+  <section class="faq">
+    <div class="wrap">
+      <p class="label rise">FAQ</p>
+      <h2 class="rise d1">사기 전에 궁금한 것들</h2>
+
+      <dl class="rise d1">
+        <details>
+          <summary>매일 써도 되나요?</summary>
+          <p>됩니다. 딥 스케일링이라는 이름 때문에 주 1~2회 쓰는 각질 제거제로 오해하기 쉽지만, 매일 쓰는 데일리 샴푸입니다. 피부 자극도 0.00으로 검증했습니다.</p>
+        </details>
+        <details>
+          <summary>예전에 두피 샴푸를 썼다가 따가웠어요.</summary>
+          <p>강한 멘톨 때문일 가능성이 큽니다. 아개운은 멘톨 농도를 낮추고 <span class="tbd">TODO: 진정 성분명</span>으로 진정 단계를 따로 뒀습니다. 순간의 강한 자극 대신 편안한 개운함을 목표로 만들었습니다.</p>
+        </details>
+        <details>
+          <summary>비듬이 심한데 효과가 있나요?</summary>
+          <p>두피 각질과 피지를 덜어내 비듬이 생기는 환경을 개선합니다. 다만 지루성 피부염 등 질환으로 인한 비듬은 의약품 영역이므로 피부과 진료를 권합니다.</p>
+        </details>
+        <details>
+          <summary>탈모에도 도움이 되나요?</summary>
+          <p>이 제품은 두피 청정 목적입니다. 탈모 증상 완화 기능성은 별도 제품에서 다룰 예정입니다. <span class="tbd">TODO: 바이오틴 액티브 샴푸 링크</span></p>
+        </details>
+        <details>
+          <summary>향이 강한가요?</summary>
+          <p><span class="tbd">TODO: 향 확정 필요</span></p>
+        </details>
+        <details>
+          <summary>500ml면 얼마나 쓰나요?</summary>
+          <p>1회 펌핑 기준 약 <span class="tbd">TODO</span>회, 하루 한 번 사용 시 약 <span class="tbd">TODO</span>개월입니다. 하루 약 <span class="tbd">TODO</span>원인 셈입니다.</p>
+        </details>
+        <details>
+          <summary>염색모나 펌모에도 쓸 수 있나요?</summary>
+          <p><span class="tbd">TODO: 확인 필요</span></p>
+        </details>
+        <details>
+          <summary>배송은 얼마나 걸리나요?</summary>
+          <p><span class="tbd">TODO: 배송 / 교환 / 환불 정책</span></p>
+        </details>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ⑥  FINAL CTA ------------------------------------------- -->
+  <section class="final">
+    <div class="wrap">
+      <h2 class="rise">오늘 밤,<span class="l2">아 개운.</span></h2>
+      <p class="rise d1">
+        두피 청정 효과 <b>80%</b>, 피부 자극도 <b>0.00</b>.<br>
+        아개운 딥 스케일링 샴푸 500ml
+      </p>
+      <!-- TODO: 구매 링크 -->
+      <a class="cta rise d2" data-buy href="#">구매하기 <span class="price">19,800원</span></a>
+      <p class="note rise d2">무료배송 · <span class="tbd">TODO: 교환/환불 정책</span></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ⑦  FOOTER ------------------------------------------------ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="wordmark" href="#top">
+        <b>AH!GAEUN</b>
+        <span>아개운</span>
+      </a>
+      <nav class="foot-links">
+        <a href="#">이용약관</a>
+        <a href="#">개인정보처리방침</a>
+        <a href="#">고객센터</a>
+      </nav>
+    </div>
+
+    <!-- TODO: 전자상거래법 필수 표기 — 누락 시 법적 문제 -->
+    <div class="biz note">
+      <span>상호 ○○○ · 대표자 ○○○ · 사업자등록번호 ○○○-○○-○○○○○</span>
+      <span>통신판매업 신고번호 제○○○○-○○○○-○○○○호</span>
+      <span>주소 ○○○ · 대표전화 ○○○ · 이메일 ○○○</span>
+      <span>화장품책임판매업자 ○○○ · 제조업자 ○○○ · 개인정보보호책임자 ○○○</span>
+    </div>
+
+    <p class="copyright">© 2026 아개운 (AGW). All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".rise");
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+  items.forEach(function (el) { io.observe(el); });
+
+  // 히어로는 진입 즉시 재생
+  requestAnimationFrame(function () {
+    document.querySelectorAll(".hero .rise").forEach(function (el) {
+      el.classList.add("in");
+      io.unobserve(el);
+    });
+  });
+})();
+</script>
